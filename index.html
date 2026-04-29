@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pause Cafe & Bistro — Best Café in Patuli, Kolkata</title>
+<meta name="description" content="Pause Cafe & Bistro in Patuli, Kolkata — a cozy, modern café perfect for coffee lovers, couples, students & families. Enjoy great food, coffee, and ambience. Visit us daily 10:30 AM – 11:00 PM.">
+<meta name="keywords" content="best cafe in Patuli, cafe near Patuli Kolkata, best coffee shop in Patuli, couple cafe in Kolkata, bistro near me, Pause Cafe Bistro Patuli">
+<meta property="og:title" content="Pause Cafe & Bistro — Take a Pause. Taste the Moment.">
+<meta property="og:description" content="Kolkata's coziest café in Patuli. Great coffee, pizza, desserts, and good vibes.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brown-dark: #2C1A0E;
+  --brown-mid: #5C3317;
+  --brown-warm: #8B5E3C;
+  --caramel: #C4813A;
+  --gold: #D4A853;
+  --cream: #F5EDD9;
+  --cream-light: #FAF5EB;
+  --beige: #EDE0C8;
+  --white: #FFFDF7;
+  --text-dark: #1C1008;
+  --text-mid: #4A3020;
+  --text-light: #8B7355;
+  --shadow: rgba(44,26,14,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* ─── NOISE TEXTURE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.4s, box-shadow 0.4s;
+}
+nav.scrolled {
+  background: rgba(250,245,235,0.95);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 30px var(--shadow);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--brown-dark);
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+.nav-logo span { color: var(--caramel); font-style: italic; }
+.nav-links {
+  display: none;
+  gap: 2rem;
+  list-style: none;
+}
+@media(min-width:768px){
+  .nav-links { display: flex; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--caramel); }
+}
+.nav-cta {
+  background: var(--brown-dark);
+  color: var(--cream) !important;
+  padding: 0.55rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.8rem !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--caramel) !important; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem 1.5rem 6rem;
+  overflow: hidden;
+  background: var(--brown-dark);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 70% 20%, rgba(196,129,58,0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 80%, rgba(92,51,23,0.6) 0%, transparent 50%),
+    linear-gradient(160deg, #1a0d06 0%, #2C1A0E 40%, #3d2010 100%);
+}
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(212,168,83,0.12) 1px, transparent 0);
+  background-size: 40px 40px;
+}
+.hero-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200&q=80') center/cover no-repeat;
+  opacity: 0.18;
+  mix-blend-mode: luminosity;
+}
+
+.hero-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(212,168,83,0.15);
+  border: 1px solid rgba(212,168,83,0.3);
+  color: var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1.5rem;
+  width: fit-content;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-badge::before {
+  content: '✦';
+  font-size: 0.6rem;
+}
+
+.hero-title {
+  position: relative;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 11vw, 7rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.2rem;
+  animation: fadeUp 0.9s 0.1s ease both;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+  display: block;
+}
+
+.hero-sub {
+  position: relative;
+  font-size: 0.95rem;
+  color: rgba(245,237,217,0.65);
+  font-weight: 300;
+  max-width: 320px;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 1s 0.2s ease both;
+}
+
+.hero-btns {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  animation: fadeUp 1s 0.3s ease both;
+}
+
+.btn-primary {
+  background: var(--caramel);
+  color: var(--white);
+  padding: 0.9rem 1.8rem;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(196,129,58,0.4);
+}
+.btn-primary:hover { background: var(--brown-warm); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(196,129,58,0.5); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--cream);
+  padding: 0.9rem 1.6rem;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 400;
+  text-decoration: none;
+  border: 1px solid rgba(245,237,217,0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-ghost:hover { border-color: var(--gold); background: rgba(212,168,83,0.1); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  right: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgba(245,237,217,0.4);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hero-scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, transparent, rgba(245,237,217,0.4));
+  animation: scrollPulse 2s infinite;
+}
+
+/* ─── SECTION COMMON ─── */
+section { padding: 5rem 1.5rem; }
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--caramel);
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--caramel);
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 7vw, 3.5rem);
+  font-weight: 400;
+  color: var(--brown-dark);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.section-title em { font-style: italic; color: var(--caramel); }
+
+/* ─── ABOUT ─── */
+.about {
+  background: var(--cream-light);
+  position: relative;
+  overflow: hidden;
+}
+.about::before {
+  content: '✦';
+  position: absolute;
+  top: -2rem;
+  right: -1rem;
+  font-size: 18rem;
+  color: rgba(196,129,58,0.04);
+  pointer-events: none;
+  line-height: 1;
+}
+.about-grid {
+  display: grid;
+  gap: 3rem;
+}
+@media(min-width:768px){ .about-grid { grid-template-columns: 1fr 1fr; align-items: center; } }
+
+.about-img-wrap {
+  position: relative;
+}
+.about-img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 1rem;
+  display: block;
+}
+.about-img-card {
+  position: absolute;
+  bottom: -1.5rem;
+  right: -1rem;
+  background: var(--brown-dark);
+  color: var(--cream);
+  padding: 1rem 1.4rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 30px var(--shadow);
+}
+.about-img-card .big { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 600; color: var(--gold); line-height: 1; }
+.about-img-card .sm { font-size: 0.7rem; letter-spacing: 0.08em; opacity: 0.7; text-transform: uppercase; }
+
+.about-text p {
+  font-size: 1.0rem;
+  color: var(--text-mid);
+  line-height: 1.85;
+  margin-bottom: 1.2rem;
+  font-weight: 300;
+}
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+.about-tag {
+  background: rgba(196,129,58,0.1);
+  border: 1px solid rgba(196,129,58,0.2);
+  color: var(--brown-warm);
+  padding: 0.35rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+/* ─── MENU ─── */
+.menu { background: var(--white); }
+.menu-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 2rem 0 1.5rem;
+}
+.menu-tab {
+  background: none;
+  border: 1px solid var(--beige);
+  color: var(--text-light);
+  padding: 0.5rem 1.1rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.04em;
+}
+.menu-tab.active, .menu-tab:hover {
+  background: var(--brown-dark);
+  color: var(--cream);
+  border-color: var(--brown-dark);
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media(min-width:600px){ .menu-grid { grid-template-columns: repeat(3,1fr); } }
+@media(min-width:900px){ .menu-grid { grid-template-columns: repeat(4,1fr); } }
+
+.menu-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--cream-light);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+.menu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(44,26,14,0.12); }
+.menu-card-img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s;
+}
+.menu-card:hover .menu-card-img { transform: scale(1.05); }
+.menu-card-img-wrap { overflow: hidden; }
+.menu-card-body { padding: 0.75rem; }
+.menu-card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--brown-dark);
+  margin-bottom: 0.2rem;
+}
+.menu-card-desc {
+  font-size: 0.72rem;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+.menu-card-price {
+  font-size: 0.85rem;
+  color: var(--caramel);
+  font-weight: 500;
+  margin-top: 0.4rem;
+}
+.menu-hidden { display: none; }
+
+/* ─── WHY US ─── */
+.why {
+  background: var(--brown-dark);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.why::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(196,129,58,0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 10% 100%, rgba(92,51,23,0.4) 0%, transparent 50%);
+}
+.why .section-title { color: var(--cream); }
+.why .section-label { color: var(--gold); }
+.why .section-label::before { background: var(--gold); }
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-top: 2.5rem;
+}
+@media(min-width:600px){ .why-grid { grid-template-columns: repeat(3,1fr); } }
+.why-card {
+  position: relative;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 1rem;
+  padding: 1.5rem 1.2rem;
+  transition: background 0.3s, border-color 0.3s;
+}
+.why-card:hover { background: rgba(212,168,83,0.08); border-color: rgba(212,168,83,0.2); }
+.why-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+.why-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  color: var(--cream);
+}
+.why-card p {
+  font-size: 0.78rem;
+  color: rgba(245,237,217,0.55);
+  line-height: 1.6;
+}
+
+/* ─── GALLERY ─── */
+.gallery { background: var(--cream-light); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+@media(min-width:600px){ .gallery-grid { grid-template-columns: repeat(3,1fr); } }
+.gallery-item {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+.gallery-item:first-child { grid-column: span 2; aspect-ratio: 16/9; }
+@media(min-width:600px){ .gallery-item:first-child { grid-column: span 1; aspect-ratio: 1; } }
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s;
+}
+.gallery-item:first-child img { aspect-ratio: unset; }
+.gallery-item:hover img { transform: scale(1.07); }
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(44,26,14,0.5);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+/* ─── REVIEWS ─── */
+.reviews { background: var(--white); }
+.reviews-track {
+  display: flex;
+  gap: 1.2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 1rem;
+  margin-top: 2rem;
+  -webkit-overflow-scrolling: touch;
+}
+.reviews-track::-webkit-scrollbar { display: none; }
+.review-card {
+  flex: 0 0 85%;
+  max-width: 320px;
+  scroll-snap-align: start;
+  background: var(--cream-light);
+  border-radius: 1.2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--beige);
+}
+.review-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.8rem; letter-spacing: 0.1em; }
+.review-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+.reviewer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.reviewer-av {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--brown-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.reviewer-name { font-size: 0.85rem; font-weight: 500; color: var(--brown-dark); }
+.reviewer-date { font-size: 0.7rem; color: var(--text-light); }
+
+/* ─── CONTACT ─── */
+.contact { background: var(--cream-light); }
+.contact-grid {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+@media(min-width:768px){ .contact-grid { grid-template-columns: 1fr 1fr; } }
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--brown-dark);
+  color: var(--gold);
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.contact-info-item h4 { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.2rem; }
+.contact-info-item p { font-size: 0.9rem; color: var(--brown-dark); font-weight: 400; line-height: 1.5; }
+.contact-info-item a { color: var(--caramel); text-decoration: none; }
+
+.contact-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.cbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cbtn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(44,26,14,0.15); }
+.cbtn-call { background: var(--brown-dark); color: var(--cream); }
+.cbtn-wa { background: #25D366; color: white; }
+.cbtn-ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; }
+
+.map-frame {
+  border-radius: 1rem;
+  overflow: hidden;
+  margin-top: 1rem;
+  box-shadow: 0 4px 20px var(--shadow);
+}
+.map-frame iframe {
+  width: 100%;
+  height: 220px;
+  border: none;
+  display: block;
+}
+
+/* ─── FORM ─── */
+.contact-form-wrap h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  color: var(--brown-dark);
+  margin-bottom: 1.2rem;
+}
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border: 1.5px solid var(--beige);
+  border-radius: 0.75rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--caramel);
+  box-shadow: 0 0 0 3px rgba(196,129,58,0.1);
+}
+.form-textarea { min-height: 120px; resize: vertical; }
+.form-submit {
+  background: var(--caramel);
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  letter-spacing: 0.03em;
+}
+.form-submit:hover { background: var(--brown-warm); transform: translateY(-1px); }
+.form-success {
+  display: none;
+  background: #e8f5e9;
+  border: 1px solid #a5d6a7;
+  color: #2e7d32;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--brown-dark);
+  color: var(--cream);
+  padding: 3rem 1.5rem 7rem;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+.footer-logo em { color: var(--gold); font-style: italic; }
+.footer-tagline { font-size: 0.8rem; color: rgba(245,237,217,0.45); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.5rem; }
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  list-style: none;
+}
+.footer-links a {
+  font-size: 0.8rem;
+  color: rgba(245,237,217,0.5);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin: 1.5rem 0; }
+.footer-copy { font-size: 0.75rem; color: rgba(245,237,217,0.3); }
+
+/* ─── STICKY BOTTOM BAR ─── */
+.sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: var(--brown-dark);
+  display: flex;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.sticky-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.75rem 0.5rem;
+  text-decoration: none;
+  color: rgba(245,237,217,0.7);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s, background 0.2s;
+}
+.sticky-btn:hover { background: rgba(255,255,255,0.05); color: var(--gold); }
+.sticky-btn .s-icon { font-size: 1.2rem; }
+.sticky-btn.wa-sticky { color: #4ade80; }
+.sticky-btn.wa-sticky:hover { color: #22c55e; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; height: 50px; }
+  50% { opacity: 0.8; height: 40px; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── LIGHTBOX ─── */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(10,5,2,0.95);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 90vh; border-radius: 0.5rem; object-fit: contain; }
+.lightbox-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: white;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ─── HOURS BADGE ─── */
+.hours-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(34,197,94,0.15);
+  border: 1px solid rgba(34,197,94,0.25);
+  color: #16a34a;
+  padding: 0.35rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  margin-top: 0.75rem;
+}
+.hours-dot {
+  width: 7px; height: 7px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: pulse-green 2s infinite;
+}
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.3); }
+}
+
+@media(min-width:768px){
+  .sticky-bar { display: none; }
+  footer { padding-bottom: 3rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">Pause <span>Cafe &amp; Bistro</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Reserve</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-img-overlay"></div>
+  <div class="hero-badge">Patuli, Kolkata &nbsp;•&nbsp; Est. Pause</div>
+  <h1 class="hero-title">Take a Pause.<em>Taste the Moment.</em></h1>
+  <p class="hero-sub">Where every cup is crafted with care and every corner tells a story. Your favourite hangout awaits.</p>
+  <div class="hero-btns">
+    <a href="#menu" class="btn-primary">☕ View Menu</a>
+    <a href="https://wa.link/avszd7" target="_blank" rel="noopener" class="btn-ghost">💬 Reserve on WhatsApp</a>
+    <a href="https://maps.google.com/?q=Pause+Cafe+Bistro+Patuli+Kolkata" target="_blank" rel="noopener" class="btn-ghost">📍 Directions</a>
+  </div>
+  <div class="hero-scroll"><span>scroll</span><div class="hero-scroll-line"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700&q=80" alt="Pause Cafe cozy interiors" class="about-img">
+      <div class="about-img-card">
+        <div class="big">∞</div>
+        <div class="sm">Good Vibes Daily</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">A Place to Slow <em>Down &amp; Savour</em></h2>
+      <p>Tucked in the heart of Patuli, Pause Cafe &amp; Bistro is more than just a café — it's your personal sanctuary. We believe the best moments in life happen over great food and warm conversations.</p>
+      <p>Whether you're catching up with old friends, planning a cosy date, studying with a latte in hand, or simply unwinding after a long day — Pause is where you belong. We pour our heart into every dish and every cup.</p>
+      <p>Come in. Sit down. Let time slow for a while.</p>
+      <div class="about-tags">
+        <span class="about-tag">☕ Artisan Coffee</span>
+        <span class="about-tag">🍕 Wood-fired Pizza</span>
+        <span class="about-tag">🍰 Decadent Desserts</span>
+        <span class="about-tag">🎵 Curated Music</span>
+        <span class="about-tag">📸 Instagram-worthy</span>
+      </div>
+      <div class="hours-badge"><div class="hours-dot"></div> Open Daily · 10:30 AM – 11:00 PM</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <p class="section-label reveal">What We Serve</p>
+  <h2 class="section-title reveal">The Pause <em>Menu</em></h2>
+  <div class="menu-tabs reveal">
+    <button class="menu-tab active" data-cat="all">All</button>
+    <button class="menu-tab" data-cat="coffee">Coffee</button>
+    <button class="menu-tab" data-cat="mocktails">Mocktails</button>
+    <button class="menu-tab" data-cat="pizza">Pizza</button>
+    <button class="menu-tab" data-cat="snacks">Snacks</button>
+    <button class="menu-tab" data-cat="mains">Mains</button>
+    <button class="menu-tab" data-cat="desserts">Desserts</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <!-- COFFEE -->
+    <div class="menu-card reveal" data-cat="coffee">
+      <div class="menu-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=80" alt="Caramel Latte" class="menu-card-img" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Caramel Latte</div>
+        <div class="menu-card-desc">Silky espresso with rich caramel &amp; steamed milk</div>
+        <div class="menu-card-price">₹199</div>
+      </div>
+    </div>
+    <div class="menu-card reveal" data-cat="coffee">
+      <div class="menu-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80" alt="Cold Brew" class="menu-card-img" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Cold Brew</div>
+        <div class="menu-card-desc">Slow-steeped 12-hour cold brew, smooth &amp; bold</div>
+        <div class="menu-card-price">₹219</div>
+      </div>
+    </div>
+    <div class="menu-card reveal" data-cat="coffee">
+      <div class="menu-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400&q=80" alt="Cappuccino" class="menu-card-img" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Cappuccino</div>
+        <div class="menu-card-desc">Classic Italian cap with velvety micro-foam</div>
+        <div class="menu-card-price">₹179</div>
+      </div>
+    </div>
+    <!-- MOCKTAILS -->
+    <div class="menu-card reveal" data-cat="mocktails">
+      <div class="menu-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1571950006995-8e24d47e4c71?w=400&q=80" alt="Mango Sunrise" class="menu-card-img" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Mango Sunrise</div>
+        <div class="menu-card-desc">Tropical mango blended with citrus &amp; mint</div>
+        <div class="menu-card-price">₹189</div>
+      </div>
+    </div>
+    <div class="menu-card reveal" data-cat="mocktails">
+      <div class="menu-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&q=80" alt="Blue Lagoon" class="menu-card-img" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Blue Lagoon</div>
+        <div class="menu-card-desc">Refreshing blue curacao syrup with lemon soda</div>
+        <div class="menu-card-price">₹169</div>
+      </div>
+    </div>
+    <!-- PIZZA -->
+    <div class="menu-card reveal" data-cat="pizza">
+      <div class="menu-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80" alt="Hen House Pizza" class="menu-card-img" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Hen House Pizza</div>
+        <div class="menu-card-desc">Grilled chicken, bell peppers, mozzarella &amp; herbs</div>
+        <div class="menu-card-price">₹399</div>
+      </div>
+    </div>
+    <div class="menu-card reveal" data-cat="pizza">
+      <div class="menu-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80" alt="Margherita" class="menu-card-img" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Classic Margherita</div>
+        <div class="menu-card-desc">San Marzano tomato, fresh basil, buffalo mozzarella</div>
+        <div class="menu-card-price">₹329</div>
+      </div>
+    </div>
+    <!-- SNACKS -->
+    <div class="menu-card reveal" data-cat="snacks">
+      <div class="menu-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=400&q=80" alt="Loaded Fries" class="menu-card-img" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Loaded Fries</div>
+        <div class="menu-card-desc">Crispy fries with cheese sauce &amp; jalapeños</div>
+        <div class="menu-card-price">₹229</div>
+      </div>
+    </div>
+    <div class="menu-card reveal" data-cat="snacks">
+      <div class="menu-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=400&q=80" alt="Garlic Bread" class="menu-card-img" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Cheesy Garlic Bread</div>
+        <div class="menu-card-desc">Toasted baguette with herb butter &amp; melted cheese</div>
+        <div class="menu-card-price">₹169</div>
+      </div>
+    </div>
+    <!-- MAINS -->
+    <div class="menu-card reveal" data-cat="mains">
+      <div class="menu-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&q=80" alt="Spaghetti" class="menu-card-img" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Arabiatta Pasta</div>
+        <div class="menu-card-desc">Penne in spicy tomato sauce with fresh herbs</div>
+        <div class="menu-card-price">₹299</div>
+      </div>
+    </div>
+    <div class="menu-card reveal" data-cat="mains">
+      <div class="menu-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Burger" class="menu-card-img" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Pause Signature Burger</div>
+        <div class="menu-card-desc">Double patty, caramelised onion, secret sauce</div>
+        <div class="menu-card-price">₹349</div>
+      </div>
+    </div>
+    <!-- DESSERTS -->
+    <div class="menu-card reveal" data-cat="desserts">
+      <div class="menu-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=80" alt="Brownie" class="menu-card-img" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Brownie + Vanilla Ice Cream</div>
+        <div class="menu-card-desc">Warm fudgy brownie with creamy vanilla gelato</div>
+        <div class="menu-card-price">₹249</div>
+      </div>
+    </div>
+    <div class="menu-card reveal" data-cat="desserts">
+      <div class="menu-card-img-wrap">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80" alt="Cake" class="menu-card-img" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Tiramisu</div>
+        <div class="menu-card-desc">Classic Italian layers of mascarpone &amp; espresso</div>
+        <div class="menu-card-price">₹269</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <p class="section-label">Why Pause</p>
+  <h2 class="section-title">More Than Just a <em>Café</em></h2>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">🛋️</div>
+      <h3>Cosy Ambience</h3>
+      <p>Warm lighting, plush seating, and dreamy interiors designed to make you stay longer.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🎵</div>
+      <h3>Great Music</h3>
+      <p>A curated playlist that perfectly complements your mood — from lo-fi to indie.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🍽️</div>
+      <h3>Food Quality</h3>
+      <p>Fresh ingredients, made-to-order dishes, and recipes crafted with genuine love.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">😊</div>
+      <h3>Friendly Service</h3>
+      <p>A team that treats you like family, always smiling and ready to make your day better.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">💑</div>
+      <h3>Dates &amp; Hangouts</h3>
+      <p>The perfect setting for couple evenings, friend outings, or family brunches.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">💸</div>
+      <h3>Affordable</h3>
+      <p>Premium experience without the premium price tag — because good food should be for everyone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <p class="section-label reveal">Visual Vibes</p>
+  <h2 class="section-title reveal">Moments Worth <em>Saving</em></h2>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200&q=80')">
+      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&q=80" alt="Café interior" loading="lazy">
+      <div class="gallery-overlay">🔍</div>
+    </div>
+    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1200&q=80')">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" alt="Coffee art" loading="lazy">
+      <div class="gallery-overlay">🔍</div>
+    </div>
+    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=1200&q=80')">
+      <img src="https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=400&q=80" alt="Dessert plate" loading="lazy">
+      <div class="gallery-overlay">🔍</div>
+    </div>
+    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1200&q=80')">
+      <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=400&q=80" alt="Friends at café" loading="lazy">
+      <div class="gallery-overlay">🔍</div>
+    </div>
+    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1200&q=80')">
+      <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80" alt="Pizza" loading="lazy">
+      <div class="gallery-overlay">🔍</div>
+    </div>
+    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=1200&q=80')">
+      <img src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=400&q=80" alt="Café décor" loading="lazy">
+      <div class="gallery-overlay">🔍</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:1.5rem;">
+    <a href="https://www.instagram.com/pause_cafe_bistro/" target="_blank" rel="noopener"
+       style="display:inline-flex;align-items:center;gap:0.5rem;color:var(--caramel);font-size:0.85rem;font-weight:500;text-decoration:none;">
+      📸 Follow us on Instagram for more →
+    </a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <p class="section-label reveal">Guest Love</p>
+  <h2 class="section-title reveal">What People <em>Say</em></h2>
+  <div class="reviews-track">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Honestly the best café I've been to in South Kolkata. The Caramel Latte is out of this world, and the vibes are absolutely immaculate. Came for 2 hours, stayed for 5."</p>
+      <div class="reviewer">
+        <div class="reviewer-av">SR</div>
+        <div>
+          <div class="reviewer-name">Soumya Roy</div>
+          <div class="reviewer-date">Google Review · 2 weeks ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Perfect date spot! The Hen House Pizza was absolutely delicious and the ambience is so cosy. The lighting is perfect for photos. We'll definitely be coming back every week."</p>
+      <div class="reviewer">
+        <div class="reviewer-av">AD</div>
+        <div>
+          <div class="reviewer-name">Ananya Dutta</div>
+          <div class="reviewer-date">Google Review · 1 month ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Finally a café that gets it right — good music, amazing food, and staff who actually care. The brownie with vanilla ice cream is pure happiness in a bowl. Must visit!"</p>
+      <div class="reviewer">
+        <div class="reviewer-av">RB</div>
+        <div>
+          <div class="reviewer-name">Rahul Banerjee</div>
+          <div class="reviewer-date">Google Review · 3 weeks ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"We celebrated our anniversary here and it was magical. The team was so warm and the food was exceptional. Pause Cafe is our new favourite place in Patuli without a doubt."</p>
+      <div class="reviewer">
+        <div class="reviewer-av">PM</div>
+        <div>
+          <div class="reviewer-name">Priya Mukherjee</div>
+          <div class="reviewer-date">Google Review · 1 month ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"Great value for money. Huge portions, excellent coffee, and a place that truly feels like your own little corner of the world. Already planning my next visit!"</p>
+      <div class="reviewer">
+        <div class="reviewer-av">KS</div>
+        <div>
+          <div class="reviewer-name">Koustav Sen</div>
+          <div class="reviewer-date">Google Review · 2 months ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="section-label reveal">Find Us</p>
+  <h2 class="section-title reveal">Come Say <em>Hello</em></h2>
+  <div class="contact-grid">
+    <!-- LEFT: Info -->
+    <div class="reveal">
+      <div class="contact-btns">
+        <a href="tel:+919748617458" class="cbtn cbtn-call">📞 Call Now</a>
+        <a href="https://wa.link/avszd7" target="_blank" rel="noopener" class="cbtn cbtn-wa">💬 WhatsApp</a>
+        <a href="https://www.instagram.com/pause_cafe_bistro/" target="_blank" rel="noopener" class="cbtn cbtn-ig">📸 Instagram</a>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>C 29, Eastern Metropolitan Bypass Link Rd, opposite 45 Bus Stand, Ashutoshpally, Patuli, Kolkata — 700094</p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <h4>Hours</h4>
+          <p>Open Daily: 10:30 AM – 11:00 PM<br><span style="color:var(--caramel);font-size:0.8rem;">All days including weekends &amp; holidays</span></p>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <p><a href="tel:+919748617458">+91 97486 17458</a></p>
+        </div>
+      </div>
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3687.053940748547!2d88.38500217503556!3d22.469207679571246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0271a5d88c0001%3A0xdeadbeef!2sPatuli%2C%20Kolkata%2C%20West%20Bengal%20700094!5e0!3m2!1sen!2sin!4v1700000000000"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Pause Cafe Bistro Location"></iframe>
+      </div>
+    </div>
+    <!-- RIGHT: Form -->
+    <div class="contact-form-wrap reveal">
+      <h3>Make a Reservation or Enquire</h3>
+      <form action="https://api.web3forms.com/submit" method="POST" class="contact-form" id="contactForm">
+        <input type="hidden" name="access_key" value="86788923-1895-478e-8e96-0ef17f33e53b">
+        <input type="hidden" name="subject" value="New enquiry from Pause Cafe Website">
+        <input type="text" name="name" placeholder="Your Name" required class="form-input">
+        <input type="email" name="email" placeholder="Your Email" required class="form-input">
+        <input type="tel" name="phone" placeholder="Your Phone (optional)" class="form-input">
+        <textarea name="message" placeholder="Your Message or Reservation Request (date, time, occasion...)" required class="form-textarea"></textarea>
+        <button type="submit" class="form-submit">✉️ Send Message</button>
+      </form>
+      <div class="form-success" id="formSuccess">
+        ✅ Message sent! We'll get back to you very soon. See you at Pause!
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Pause <em>Cafe &amp; Bistro</em></div>
+  <div class="footer-tagline">Patuli, Kolkata · Open Daily 10:30 AM – 11 PM</div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://www.instagram.com/pause_cafe_bistro/" target="_blank">Instagram</a></li>
+  </ul>
+  <hr class="footer-divider">
+  <p class="footer-copy">© 2025 Pause Cafe &amp; Bistro. Made with ☕ in Kolkata.</p>
+</footer>
+
+<!-- STICKY BOTTOM BAR (mobile) -->
+<div class="sticky-bar">
+  <a href="tel:+919748617458" class="sticky-btn">
+    <span class="s-icon">📞</span>Call Now
+  </a>
+  <a href="https://wa.link/avszd7" target="_blank" rel="noopener" class="sticky-btn wa-sticky">
+    <span class="s-icon">💬</span>WhatsApp
+  </a>
+  <a href="https://maps.google.com/?q=Pause+Cafe+Bistro+Patuli+Kolkata" target="_blank" rel="noopener" class="sticky-btn">
+    <span class="s-icon">📍</span>Directions
+  </a>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+// NAV scroll effect
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Menu filter
+document.querySelectorAll('.menu-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const cat = tab.dataset.cat;
+    document.querySelectorAll('.menu-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  });
+});
+
+// Lightbox
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+// Form submit
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-submit');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: new FormData(e.target)
+    });
+    const data = await res.json();
+    if (data.success) {
+      e.target.style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    } else {
+      btn.textContent = '✉️ Send Message';
+      btn.disabled = false;
+      alert('Something went wrong. Please try again or WhatsApp us directly.');
+    }
+  } catch {
+    btn.textContent = '✉️ Send Message';
+    btn.disabled = false;
+    alert('Network error. Please WhatsApp us directly.');
+  }
+});
+</script>
+</body>
+</html>
