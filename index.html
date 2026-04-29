@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
 <style>
 :root {
   --brown-dark: #2C1A0E;
@@ -38,6 +39,10 @@ body {
   background: var(--white);
   color: var(--text-dark);
   overflow-x: hidden;
+  padding-bottom: 60px; /* sticky bar height */
+}
+@media(min-width:768px){
+  body { padding-bottom: 0; }
 }
 
 /* ─── NOISE TEXTURE OVERLAY ─── */
@@ -71,11 +76,14 @@ nav.scrolled {
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.45rem;
   font-weight: 600;
-  color: var(--brown-dark);
+  color: var(--cream);
   letter-spacing: 0.02em;
   line-height: 1.1;
+  transition: color 0.4s;
 }
-.nav-logo span { color: var(--caramel); font-style: italic; }
+.nav-logo span { color: var(--gold); font-style: italic; }
+nav.scrolled .nav-logo { color: var(--brown-dark); }
+nav.scrolled .nav-logo span { color: var(--caramel); }
 .nav-links {
   display: none;
   gap: 2rem;
@@ -132,9 +140,10 @@ nav.scrolled {
 .hero-img-overlay {
   position: absolute;
   inset: 0;
-  background: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200&q=80') center/cover no-repeat;
+  background: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=60') center/cover no-repeat;
   opacity: 0.18;
   mix-blend-mode: luminosity;
+  /* Hero is still fully visible from CSS gradients even before image loads */
 }
 
 .hero-badge {
@@ -190,9 +199,13 @@ nav.scrolled {
 .hero-btns {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 0.75rem;
   animation: fadeUp 1s 0.3s ease both;
+  max-width: 300px;
+}
+@media(min-width:480px){
+  .hero-btns { flex-direction: row; flex-wrap: wrap; max-width: none; }
 }
 
 .btn-primary {
@@ -294,13 +307,15 @@ section { padding: 5rem 1.5rem; }
 }
 .about-grid {
   display: grid;
-  gap: 3rem;
+  gap: 2rem;
 }
 @media(min-width:768px){ .about-grid { grid-template-columns: 1fr 1fr; align-items: center; } }
 
 .about-img-wrap {
   position: relative;
+  padding-bottom: 2rem;
 }
+@media(min-width:768px){ .about-img-wrap { padding-bottom: 2.5rem; } }
 .about-img {
   width: 100%;
   aspect-ratio: 4/5;
@@ -430,25 +445,26 @@ section { padding: 5rem 1.5rem; }
     radial-gradient(ellipse at 80% 0%, rgba(196,129,58,0.2) 0%, transparent 50%),
     radial-gradient(ellipse at 10% 100%, rgba(92,51,23,0.4) 0%, transparent 50%);
 }
-.why .section-title { color: var(--cream); }
-.why .section-label { color: var(--gold); }
+.why .section-title { color: var(--cream); position: relative; z-index: 1; }
+.why .section-label { color: var(--gold); position: relative; z-index: 1; }
 .why .section-label::before { background: var(--gold); }
 .why-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.2rem;
+  gap: 1rem;
   margin-top: 2.5rem;
 }
 @media(min-width:600px){ .why-grid { grid-template-columns: repeat(3,1fr); } }
 .why-card {
   position: relative;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
+  z-index: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
   border-radius: 1rem;
   padding: 1.5rem 1.2rem;
   transition: background 0.3s, border-color 0.3s;
 }
-.why-card:hover { background: rgba(212,168,83,0.08); border-color: rgba(212,168,83,0.2); }
+.why-card:hover { background: rgba(212,168,83,0.1); border-color: rgba(212,168,83,0.25); }
 .why-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
 .why-card h3 {
   font-family: 'Cormorant Garamond', serif;
@@ -477,18 +493,20 @@ section { padding: 5rem 1.5rem; }
   overflow: hidden;
   position: relative;
   cursor: pointer;
+  aspect-ratio: 1;
 }
-.gallery-item:first-child { grid-column: span 2; aspect-ratio: 16/9; }
-@media(min-width:600px){ .gallery-item:first-child { grid-column: span 1; aspect-ratio: 1; } }
+.gallery-item.wide {
+  grid-column: span 2;
+  aspect-ratio: 2/1;
+}
+@media(min-width:600px){ .gallery-item.wide { grid-column: span 1; aspect-ratio: 1; } }
 .gallery-item img {
   width: 100%;
   height: 100%;
-  aspect-ratio: 1;
   object-fit: cover;
   display: block;
   transition: transform 0.5s;
 }
-.gallery-item:first-child img { aspect-ratio: unset; }
 .gallery-item:hover img { transform: scale(1.07); }
 .gallery-overlay {
   position: absolute;
@@ -676,7 +694,7 @@ section { padding: 5rem 1.5rem; }
 footer {
   background: var(--brown-dark);
   color: var(--cream);
-  padding: 3rem 1.5rem 7rem;
+  padding: 3rem 1.5rem 5rem;
   text-align: center;
 }
 .footer-logo {
@@ -922,7 +940,7 @@ footer {
     <!-- MOCKTAILS -->
     <div class="menu-card reveal" data-cat="mocktails">
       <div class="menu-card-img-wrap">
-        <img src="https://images.unsplash.com/photo-1571950006995-8e24d47e4c71?w=400&q=80" alt="Mango Sunrise" class="menu-card-img" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1546171753-97d7676e4602?w=400&q=80" alt="Mango Sunrise" class="menu-card-img" loading="lazy">
       </div>
       <div class="menu-card-body">
         <div class="menu-card-name">Mango Sunrise</div>
@@ -932,7 +950,7 @@ footer {
     </div>
     <div class="menu-card reveal" data-cat="mocktails">
       <div class="menu-card-img-wrap">
-        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&q=80" alt="Blue Lagoon" class="menu-card-img" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1560508179-b2c9a3f8e92b?w=400&q=80" alt="Blue Lagoon" class="menu-card-img" loading="lazy">
       </div>
       <div class="menu-card-body">
         <div class="menu-card-name">Blue Lagoon</div>
@@ -1070,28 +1088,28 @@ footer {
   <p class="section-label reveal">Visual Vibes</p>
   <h2 class="section-title reveal">Moments Worth <em>Saving</em></h2>
   <div class="gallery-grid">
-    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200&q=80')">
-      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&q=80" alt="Café interior" loading="lazy">
+    <div class="gallery-item wide reveal" onclick="openLightbox('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200&q=80')">
+      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&q=80" alt="Café interior ambience" loading="lazy">
       <div class="gallery-overlay">🔍</div>
     </div>
     <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1200&q=80')">
-      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" alt="Coffee art" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" alt="Coffee latte art" loading="lazy">
       <div class="gallery-overlay">🔍</div>
     </div>
     <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=1200&q=80')">
-      <img src="https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=400&q=80" alt="Dessert plate" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1559305616-3f99cd43e353?w=500&q=80" alt="Dessert plate" loading="lazy">
       <div class="gallery-overlay">🔍</div>
     </div>
-    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=1200&q=80')">
-      <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=400&q=80" alt="Friends at café" loading="lazy">
+    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=80')">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&q=80" alt="Cosy café corner" loading="lazy">
       <div class="gallery-overlay">🔍</div>
     </div>
     <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1200&q=80')">
-      <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80" alt="Pizza" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=500&q=80" alt="Wood-fired pizza" loading="lazy">
       <div class="gallery-overlay">🔍</div>
     </div>
-    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=1200&q=80')">
-      <img src="https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=400&q=80" alt="Café décor" loading="lazy">
+    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=1200&q=80')">
+      <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&q=80" alt="Caramel coffee" loading="lazy">
       <div class="gallery-overlay">🔍</div>
     </div>
   </div>
